@@ -7,12 +7,15 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
+import { useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { Toaster } from "@/components/ui/sonner";
 import { brand } from "@/lib/brand";
+import { GA_MEASUREMENT_ID, isGAEnabled, trackPageview } from "@/lib/analytics";
 
 function NotFoundComponent() {
   return (
@@ -97,6 +100,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(jsonLd) },
+      ...(isGAEnabled()
+        ? [
+            { src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`, async: true },
+            {
+              children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{send_page_view:false});`,
+            },
+          ]
+        : []),
     ],
   }),
   shellComponent: RootShell,
@@ -121,11 +132,29 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const pathname = router.state.location.pathname;
+  const href = router.state.location.href;
+
+  useEffect(() => {
+    trackPageview(href);
+  }, [href]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <Navbar />
       <main className="min-h-screen">
-        <Outlet />
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Outlet />
+          </motion.div>
+        </AnimatePresence>
       </main>
       <Footer />
       <FloatingActions />
