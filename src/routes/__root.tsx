@@ -7,12 +7,15 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 
+import { useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { Toaster } from "@/components/ui/sonner";
 import { brand } from "@/lib/brand";
+import { GA_MEASUREMENT_ID, isGAEnabled, trackPageview } from "@/lib/analytics";
 
 function NotFoundComponent() {
   return (
