@@ -134,10 +134,11 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   const pathname = router.state.location.pathname;
+  const href = router.state.location.href;
 
   useEffect(() => {
-    trackPageview(pathname + router.state.location.search);
-  }, [pathname, router.state.location.search]);
+    trackPageview(href);
+  }, [href]);
 
   return (
     <QueryClientProvider client={queryClient}>
