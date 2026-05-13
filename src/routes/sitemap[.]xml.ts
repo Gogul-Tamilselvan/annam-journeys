@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-// TODO: replace with your project URL once a custom domain is set.
-const BASE_URL = "";
+// TODO: replace with your production domain once deployed (e.g. "https://sreeannamtravels.com")
+const BASE_URL = typeof process !== "undefined" && process.env?.VITE_BASE_URL
+  ? process.env.VITE_BASE_URL
+  : "https://sreeannamtravels.com";
 
 interface SitemapEntry {
   path: string;

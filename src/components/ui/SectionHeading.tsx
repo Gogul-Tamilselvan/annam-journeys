@@ -26,19 +26,19 @@ export function SectionHeading({
       {eyebrow && (
         <span
           className={cn(
-            "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em]",
+            "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em]",
             light
               ? "border-white/20 bg-white/10 text-cyan"
-              : "border-ocean/20 bg-ocean/5 text-ocean",
+              : "border-ocean/25 bg-ocean/8 text-ocean",
           )}
         >
-          <span className="size-1.5 rounded-full bg-cyan" />
+          <span className={cn("size-1.5 rounded-full", light ? "bg-cyan" : "bg-ocean")} />
           {eyebrow}
         </span>
       )}
       <h2
         className={cn(
-          "mt-4 text-balance font-display text-3xl font-bold leading-tight md:text-5xl",
+          "mt-4 text-balance font-display text-3xl font-bold leading-tight md:text-[2.75rem]",
           light ? "text-white" : "text-navy",
         )}
       >
@@ -48,7 +48,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-4 text-base leading-relaxed md:text-lg",
-            light ? "text-white/75" : "text-muted-foreground",
+            light ? "text-white/70" : "text-muted-foreground",
           )}
         >
           {subtitle}

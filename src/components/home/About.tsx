@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Award, Users, Route, ThumbsUp } from "lucide-react";
 import aboutImg from "@/assets/about-team.jpg";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const stats = [
-  { k: "12+", v: "Years experience" },
-  { k: "20+", v: "Vehicles" },
-  { k: "500+", v: "Trips / year" },
-  { k: "98%", v: "Repeat clients" },
+  { icon: Award,    k: "12+",  v: "Years experience" },
+  { icon: Route,    k: "20+",  v: "Vehicles in fleet" },
+  { icon: Users,    k: "500+", v: "Trips per year" },
+  { icon: ThumbsUp, k: "98%",  v: "Repeat clients" },
 ];
 
 const points = [
@@ -19,48 +19,73 @@ const points = [
 
 export function About({ withCta = false }: { withCta?: boolean }) {
   return (
-    <section className="relative py-20 md:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
+    <section className="relative py-24 md:py-32">
+      <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
+        {/* Image column */}
         <div className="relative">
-          <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-tr from-sky/40 to-cyan/30 blur-2xl" />
-          <div className="overflow-hidden rounded-[2rem] shadow-soft">
-            <img src={aboutImg} alt="Sree Annam Travels driver welcoming a family" loading="lazy" width={1280} height={960} className="h-full w-full object-cover" />
+          {/* Decorative glow */}
+          <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-sky/30 to-cyan/20 blur-3xl" />
+
+          <div className="overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-border/40">
+            <img
+              src={aboutImg}
+              alt="Sree Annam Travels driver welcoming a family"
+              loading="lazy"
+              width={1280}
+              height={960}
+              className="h-full w-full object-cover"
+            />
           </div>
-          <div className="absolute -bottom-6 -right-4 hidden rounded-2xl bg-white p-4 shadow-glow ring-1 ring-border md:block">
-            <div className="text-[11px] uppercase tracking-wider text-ocean">Since 2013</div>
-            <div className="font-display text-lg font-bold text-navy">Tamil Nadu's <br />trusted travel partner</div>
+
+          {/* Floating badge */}
+          <div className="absolute -bottom-6 -right-4 hidden rounded-2xl bg-white px-5 py-4 shadow-glow ring-1 ring-border/50 md:block">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-ocean">Since 2013</div>
+            <div className="mt-0.5 font-display text-base font-bold leading-tight text-navy">
+              Tamil Nadu's<br />trusted travel partner
+            </div>
           </div>
+
+          {/* Gold accent line */}
+          <div className="absolute -left-3 top-8 hidden h-24 w-1.5 rounded-full bg-gradient-gold shadow-gold md:block" />
         </div>
 
+        {/* Content column */}
         <div>
           <SectionHeading
             align="left"
             eyebrow="About Sree Annam"
             title="Premium journeys, designed around your comfort."
-            subtitle="From Chennai city rides to Ooty hill escapes and temple pilgrimages, our fleet and team make every kilometre safe, comfortable and memorable."
+            subtitle="From Chennai city rides to Ooty hill escapes and temple pilgrimages — our fleet and team make every kilometre safe, comfortable and memorable."
           />
 
-          <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {points.map((p) => (
-              <li key={p} className="flex items-start gap-2 text-sm text-charcoal">
+              <li key={p} className="flex items-start gap-2.5 text-sm text-charcoal">
                 <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ocean" />
                 {p}
               </li>
             ))}
           </ul>
 
-          <div className="mt-8 grid grid-cols-4 gap-3">
-            {stats.map((s) => (
-              <div key={s.v} className="rounded-2xl border border-border bg-white p-3.5 text-center shadow-card">
-                <div className="font-display text-xl font-bold text-navy md:text-2xl">{s.k}</div>
-                <div className="mt-0.5 text-[10px] uppercase tracking-wider text-muted-foreground">{s.v}</div>
+          {/* Stats */}
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {stats.map(({ icon: Icon, k, v }) => (
+              <div key={v} className="group rounded-2xl border border-border bg-white p-4 text-center shadow-card transition hover:shadow-glow hover:-translate-y-0.5">
+                <div className="mx-auto mb-2 inline-flex size-9 items-center justify-center rounded-xl bg-ocean/8 text-ocean">
+                  <Icon className="size-4" />
+                </div>
+                <div className="font-display text-xl font-bold text-navy md:text-2xl">{k}</div>
+                <div className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">{v}</div>
               </div>
             ))}
           </div>
 
           {withCta && (
-            <Link to="/contact" className="mt-8 inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-charcoal">
-              Plan my trip
+            <Link
+              to="/contact"
+              className="mt-9 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition hover:bg-charcoal hover:shadow-soft"
+            >
+              Plan my trip →
             </Link>
           )}
         </div>
