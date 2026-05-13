@@ -1,5 +1,7 @@
+"use client";
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { brand, navLinks } from "@/lib/brand";
 import logo from "@/assets/logo.png";
@@ -8,7 +10,7 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -17,7 +19,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => { setOpen(false); }, [location.pathname]);
+  useEffect(() => { setOpen(false); }, [pathname]);
 
   return (
     <header
@@ -30,12 +32,12 @@ export function Navbar() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3 group">
           <div className={cn(
             "relative size-11 overflow-hidden rounded-full ring-2 transition",
             scrolled ? "ring-ocean/20" : "ring-white/30",
           )}>
-            <img src={logo} alt="Sree Annam Travels" className="size-full object-cover" />
+            <img src={logo.src} alt="Sree Annam Travels" className="size-full object-cover" />
           </div>
           <div className="leading-tight">
             <div className={cn(
@@ -58,18 +60,15 @@ export function Navbar() {
           {navLinks.map((l) => (
             <Link
               key={l.to}
-              to={l.to}
+              href={l.to}
               className={cn(
                 "relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors",
                 scrolled ? "text-charcoal hover:text-navy hover:bg-secondary" : "text-white/85 hover:text-white hover:bg-white/10",
-              )}
-              activeProps={{
-                className: cn(
+                pathname === l.to && cn(
                   "font-semibold",
-                  scrolled ? "bg-secondary text-navy" : "bg-white/15 text-white",
-                ),
-              }}
-              activeOptions={{ exact: l.to === "/" }}
+                  scrolled ? "bg-secondary text-navy" : "bg-white/15 text-white"
+                )
+              )}
             >
               {l.label}
             </Link>
@@ -120,10 +119,11 @@ export function Navbar() {
               {navLinks.map((l) => (
                 <Link
                   key={l.to}
-                  to={l.to}
-                  className="rounded-xl px-4 py-3 text-sm font-medium text-charcoal transition hover:bg-secondary hover:text-navy"
-                  activeProps={{ className: "bg-secondary text-navy font-semibold" }}
-                  activeOptions={{ exact: l.to === "/" }}
+                  href={l.to}
+                  className={cn(
+                    "rounded-xl px-4 py-3 text-sm font-medium text-charcoal transition hover:bg-secondary hover:text-navy",
+                    pathname === l.to && "bg-secondary text-navy font-semibold"
+                  )}
                 >
                   {l.label}
                 </Link>

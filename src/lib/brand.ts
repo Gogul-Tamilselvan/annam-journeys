@@ -21,6 +21,7 @@ export const navLinks = [
   { to: "/bus-types", label: "Bus Types" },
   { to: "/services", label: "Services" },
   { to: "/packages", label: "Tour Packages" },
+  { to: "/gallery", label: "Gallery" },
   { to: "/tariff", label: "Tariff" },
   { to: "/contact", label: "Contact" },
 ] as const;

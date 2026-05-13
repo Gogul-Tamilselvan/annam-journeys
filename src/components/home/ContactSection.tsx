@@ -1,3 +1,4 @@
+"use client";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Phone, Mail, MapPin, Send, MessageCircle } from "lucide-react";

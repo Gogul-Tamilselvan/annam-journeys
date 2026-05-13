@@ -1,93 +1,134 @@
-import { Link } from "@tanstack/react-router";
-import { CheckCircle2, Award, Users, Route, ThumbsUp } from "lucide-react";
+"use client";
+import { CheckCircle2, Shield, Calendar, Users, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 import aboutImg from "@/assets/about-team.jpg";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import Link from "next/link";
 
 const stats = [
-  { icon: Award,    k: "12+",  v: "Years experience" },
-  { icon: Route,    k: "20+",  v: "Vehicles in fleet" },
-  { icon: Users,    k: "500+", v: "Trips per year" },
-  { icon: ThumbsUp, k: "98%",  v: "Repeat clients" },
-];
-
-const points = [
-  "Well-maintained AC & non-AC fleet",
-  "Trained, courteous Tamil Nadu drivers",
-  "Transparent pricing — no hidden charges",
-  "24/7 on-trip customer support",
+  { icon: Shield,   label: "Safe Travel", desc: "Certified drivers" },
+  { icon: Calendar, label: "On Time",     desc: "Punctual service" },
+  { icon: Users,    label: "Expert Team", desc: "Local travel experts" },
 ];
 
 export function About({ withCta = false }: { withCta?: boolean }) {
   return (
-    <section className="relative py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
-        {/* Image column */}
-        <div className="relative">
-          {/* Decorative glow */}
-          <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-sky/30 to-cyan/20 blur-3xl" />
-
-          <div className="overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-border/40">
-            <img
-              src={aboutImg}
-              alt="Sree Annam Travels driver welcoming a family"
-              loading="lazy"
-              width={1280}
-              height={960}
-              className="h-full w-full object-cover"
-            />
-          </div>
-
-          {/* Floating badge */}
-          <div className="absolute -bottom-6 -right-4 hidden rounded-2xl bg-white px-5 py-4 shadow-glow ring-1 ring-border/50 md:block">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-ocean">Since 2013</div>
-            <div className="mt-0.5 font-display text-base font-bold leading-tight text-navy">
-              Tamil Nadu's<br />trusted travel partner
+    <section className="relative overflow-hidden py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
+          
+          {/* Left — content block */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="inline-flex rounded-full bg-ocean/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-ocean">
+              Our Legacy
             </div>
-          </div>
+            <h2 className="mt-6 font-display text-4xl font-extrabold leading-tight text-navy md:text-5xl">
+              Travel with confidence, <br />
+              <span className="text-ocean">Tamil Nadu's trusted fleet.</span>
+            </h2>
+            <p className="mt-8 text-lg leading-relaxed text-muted-foreground">
+              Since 2013, Sree Annam Travels has been a leader in providing high-quality, 
+              dependable transport solutions. We specialize in group travel for every 
+              occasion, ensuring your safety and comfort are never compromised.
+            </p>
 
-          {/* Gold accent line */}
-          <div className="absolute -left-3 top-8 hidden h-24 w-1.5 rounded-full bg-gradient-gold shadow-gold md:block" />
-        </div>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              {[
+                "Modern, well-maintained fleet",
+                "24/7 customer support",
+                "Professional, verified drivers",
+                "Transparent, no-hidden pricing",
+              ].map((item, idx) => (
+                <motion.div 
+                  key={item}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + idx * 0.1 }}
+                  className="flex items-center gap-3"
+                >
+                  <CheckCircle2 className="size-5 shrink-0 text-ocean" />
+                  <span className="text-sm font-semibold text-charcoal">{item}</span>
+                </motion.div>
+              ))}
+            </div>
 
-        {/* Content column */}
-        <div>
-          <SectionHeading
-            align="left"
-            eyebrow="About Sree Annam"
-            title="Premium journeys, designed around your comfort."
-            subtitle="From Chennai city rides to Ooty hill escapes and temple pilgrimages — our fleet and team make every kilometre safe, comfortable and memorable."
-          />
+            <div className="mt-12 flex flex-wrap gap-8">
+              {stats.map((s, idx) => (
+                <motion.div 
+                  key={s.label}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.4 + idx * 0.1 }}
+                  className="flex items-center gap-4"
+                >
+                  <div className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-ocean shadow-sm ring-1 ring-border">
+                    <s.icon className="size-5" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-navy">{s.label}</div>
+                    <div className="text-[11px] font-medium text-muted-foreground">{s.desc}</div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
 
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {points.map((p) => (
-              <li key={p} className="flex items-start gap-2.5 text-sm text-charcoal">
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-ocean" />
-                {p}
-              </li>
-            ))}
-          </ul>
+            {withCta && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.6 }}
+                className="mt-12 pt-8 border-t border-border"
+              >
+                <Link 
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-xl bg-navy px-8 py-4 text-sm font-bold text-white shadow-soft transition hover:bg-ocean"
+                >
+                  Plan Your Trip Now <ArrowRight className="size-4" />
+                </Link>
+              </motion.div>
+            )}
+          </motion.div>
 
-          {/* Stats */}
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map(({ icon: Icon, k, v }) => (
-              <div key={v} className="group rounded-2xl border border-border bg-white p-4 text-center shadow-card transition hover:shadow-glow hover:-translate-y-0.5">
-                <div className="mx-auto mb-2 inline-flex size-9 items-center justify-center rounded-xl bg-ocean/8 text-ocean">
-                  <Icon className="size-4" />
-                </div>
-                <div className="font-display text-xl font-bold text-navy md:text-2xl">{k}</div>
-                <div className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">{v}</div>
-              </div>
-            ))}
-          </div>
-
-          {withCta && (
-            <Link
-              to="/contact"
-              className="mt-9 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition hover:bg-charcoal hover:shadow-soft"
+          {/* Right — image block */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative"
+          >
+            <div className="relative z-10 overflow-hidden rounded-[2.5rem] border border-border bg-white p-2 shadow-2xl">
+              <img
+                src={aboutImg.src}
+                alt="Our bus on the road"
+                className="rounded-[2.25rem] transition duration-500 hover:scale-105"
+              />
+            </div>
+            
+            <div className="absolute -bottom-10 -right-10 size-64 rounded-full bg-ocean/10 blur-3xl" />
+            <div className="absolute -top-10 -left-10 size-48 rounded-full bg-cyan/10 blur-3xl" />
+            
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+              className="absolute -bottom-6 -left-6 z-20 rounded-2xl bg-navy p-6 text-white shadow-2xl md:p-8"
             >
-              Plan my trip →
-            </Link>
-          )}
+              <div className="font-display text-4xl font-extrabold text-cyan">10+</div>
+              <div className="mt-1 text-xs font-bold uppercase tracking-widest text-white/60">
+                Years of Excellence
+              </div>
+            </motion.div>
+          </motion.div>
+
         </div>
       </div>
     </section>

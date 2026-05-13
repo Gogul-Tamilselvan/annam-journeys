@@ -1,21 +1,6 @@
 import { Check, Info } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-
-const rows = [
-  { vehicle: "Tempo Traveller (12+1)", ac: "AC",         local: "₹22 / km", outstation: "₹24 / km", driver: "₹500 / day" },
-  { vehicle: "Tempo Traveller (17+1)", ac: "AC",         local: "₹26 / km", outstation: "₹28 / km", driver: "₹500 / day" },
-  { vehicle: "Mini Coach (20–25)",     ac: "Non-AC",     local: "₹32 / km", outstation: "₹34 / km", driver: "₹600 / day" },
-  { vehicle: "Mini Coach (20–25)",     ac: "AC",         local: "₹38 / km", outstation: "₹40 / km", driver: "₹700 / day" },
-  { vehicle: "Tourist Bus (35–40)",    ac: "AC Luxury",  local: "₹50 / km", outstation: "₹54 / km", driver: "₹800 / day" },
-  { vehicle: "Tourist Bus (45–49)",    ac: "AC Luxury",  local: "₹58 / km", outstation: "₹62 / km", driver: "₹900 / day" },
-];
-
-const inclusions = [
-  "Driver bata as listed",
-  "Vehicle insurance & permits",
-  "Fuel as per actual run",
-  "Toll / parking on actuals",
-];
+import { TARIFF_DATA, TARIFF_INCLUSIONS } from "@/lib/data";
 
 export function Tariff() {
   return (
@@ -40,8 +25,8 @@ export function Tariff() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((r) => (
-                  <tr key={r.vehicle + r.ac} className="border-t border-border transition hover:bg-secondary/50">
+                {TARIFF_DATA.map((r) => (
+                  <tr key={r.id} className="border-t border-border transition hover:bg-secondary/50">
                     <td className="px-5 py-4 font-semibold text-navy">{r.vehicle}</td>
                     <td className="px-5 py-4">
                       <span className="rounded-full bg-ocean/8 px-2.5 py-1 text-[11px] font-semibold text-ocean">
@@ -63,7 +48,7 @@ export function Tariff() {
           <div className="rounded-2xl border border-border bg-white p-5 shadow-card">
             <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-ocean">What's included</p>
             <ul className="space-y-2">
-              {inclusions.map((i) => (
+              {TARIFF_INCLUSIONS.map((i) => (
                 <li key={i} className="flex items-center gap-2.5 text-sm text-charcoal">
                   <Check className="size-4 shrink-0 text-ocean" /> {i}
                 </li>

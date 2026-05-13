@@ -1,50 +1,12 @@
-import { Snowflake, Users, Wifi, ShieldCheck, ArrowRight } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Snowflake, Users, Wifi, ShieldCheck, ArrowRight, MapPin } from "lucide-react";
+import Link from 'next/link';;
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import busMini from "@/assets/bus-mini.jpg";
-import busAc from "@/assets/bus-ac-luxury.jpg";
-import busTempo from "@/assets/bus-tempo.jpg";
-import busTourist from "@/assets/bus-tourist.jpg";
-
-const buses = [
-  {
-    img: busTempo,
-    name: "Tempo Traveller",
-    capacity: "12 / 17 seater",
-    type: "AC",
-    color: "from-blue-600 to-cyan-500",
-    features: ["Push-back seats", "LED lighting", "Music system"],
-  },
-  {
-    img: busMini,
-    name: "Mini Coach",
-    capacity: "20 / 25 seater",
-    type: "AC / Non-AC",
-    color: "from-indigo-600 to-blue-500",
-    features: ["Spacious cabin", "Luggage rack", "First aid"],
-  },
-  {
-    img: busAc,
-    name: "AC Luxury Bus",
-    capacity: "35 / 40 seater",
-    type: "AC",
-    color: "from-ocean to-sky",
-    features: ["Reclining seats", "Charging ports", "Premium interiors"],
-  },
-  {
-    img: busTourist,
-    name: "Tourist Coach",
-    capacity: "45 / 49 seater",
-    type: "AC / Non-AC",
-    color: "from-navy to-ocean",
-    features: ["Large windows", "Onboard mic", "GPS tracked"],
-  },
-];
+import { FLEET_DATA } from "@/lib/data";
 
 const FEATURE_ICONS = [Snowflake, Wifi, ShieldCheck];
 
 export function BusTypes({ compact = false }: { compact?: boolean }) {
-  const list = compact ? buses.slice(0, 4) : buses;
+  const list = compact ? FLEET_DATA.slice(0, 4) : FLEET_DATA;
 
   return (
     <section className="relative py-24 md:py-32">
@@ -57,14 +19,15 @@ export function BusTypes({ compact = false }: { compact?: boolean }) {
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {list.map((b) => (
-            <div
+            <Link
               key={b.name}
+              href={`/bus-types/${b.slug}`}
               className="group relative flex flex-col overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-border/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-glow hover:ring-ocean/20"
             >
               {/* Image with gradient overlay */}
               <div className="relative h-52 overflow-hidden">
                 <img
-                  src={b.img}
+                  src={b.img.src}
                   alt={b.name}
                   loading="lazy"
                   width={1024}
@@ -98,7 +61,7 @@ export function BusTypes({ compact = false }: { compact?: boolean }) {
 
                 {/* Features */}
                 <ul className="flex-1 space-y-2.5">
-                  {b.features.map((f, i) => {
+                  {b.features.slice(0, 3).map((f, i) => {
                     const Icon = FEATURE_ICONS[i] ?? ShieldCheck;
                     return (
                       <li key={f} className="flex items-center gap-2.5 text-sm text-charcoal">
@@ -112,17 +75,14 @@ export function BusTypes({ compact = false }: { compact?: boolean }) {
                 </ul>
 
                 {/* CTA */}
-                <Link
-                  to="/contact"
-                  className="group/btn mt-5 flex items-center justify-between rounded-2xl bg-navy px-4 py-3 text-sm font-semibold text-white transition hover:bg-ocean"
-                >
-                  <span>Book this vehicle</span>
+                <div className="group/btn mt-5 flex items-center justify-between rounded-2xl bg-navy px-4 py-3 text-sm font-semibold text-white transition hover:bg-ocean">
+                  <span>View Details</span>
                   <span className="flex size-7 items-center justify-center rounded-xl bg-white/15 transition group-hover/btn:bg-white/25">
                     <ArrowRight className="size-3.5 transition-transform group-hover/btn:translate-x-0.5" />
                   </span>
-                </Link>
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from 'next/link';;
 import { Phone, MapPin, Mail, Star, ArrowUpRight } from "lucide-react";
 import { brand, navLinks } from "@/lib/brand";
 import logo from "@/assets/logo.png";
@@ -25,7 +25,7 @@ export function Footer() {
         {/* Brand */}
         <div className="md:col-span-1">
           <div className="flex items-center gap-3">
-            <img src={logo} alt="Sree Annam Travels logo" className="size-12 rounded-full ring-2 ring-white/20" />
+            <img src={logo.src} alt="Sree Annam Travels logo" className="size-12 rounded-full ring-2 ring-white/20" />
             <div>
               <div className="font-display text-lg font-bold leading-tight">Sree Annam</div>
               <div className="text-[9px] font-semibold uppercase tracking-[0.22em] text-white/60">Travels</div>
@@ -54,7 +54,7 @@ export function Footer() {
             {navLinks.map((l) => (
               <li key={l.to}>
                 <Link
-                  to={l.to}
+                  href={l.to}
                   className="group inline-flex items-center gap-1.5 text-sm text-white/65 transition hover:text-white"
                 >
                   <span className="size-1 rounded-full bg-ocean/60 transition group-hover:bg-cyan" />

@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+import Link from 'next/link';
 import { motion } from "framer-motion";
 import { ArrowRight, Phone, Star, MapPin, Users, Shield } from "lucide-react";
 import heroBus from "@/assets/hero-bus.jpg";
@@ -19,7 +20,7 @@ export function Hero() {
       {/* ── Full-bleed background image ── */}
       <div className="absolute inset-0">
         <img
-          src={heroBus}
+          src={heroBus.src}
           alt=""
           aria-hidden
           fetchPriority="high"
@@ -111,7 +112,7 @@ export function Hero() {
                 className="mt-9 flex flex-wrap items-center gap-3"
               >
                 <Link
-                  to="/contact"
+                  href="/contact"
                   className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-ocean px-8 py-4 text-sm font-bold text-white shadow-glow transition hover:brightness-110 hover:scale-[1.02] hover:shadow-[0_20px_60px_-10px_oklch(0.52_0.14_238/0.8)]"
                 >
                   Book Your Trip
@@ -137,7 +138,7 @@ export function Hero() {
                 {routes.map((r) => (
                   <Link
                     key={r}
-                    to="/packages"
+                    href="/packages"
                     className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-3 py-1.5 text-[11px] font-medium text-white/70 backdrop-blur-sm transition hover:bg-white/14 hover:text-white"
                   >
                     <MapPin className="size-2.5 text-cyan" />
