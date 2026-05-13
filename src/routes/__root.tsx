@@ -3,19 +3,17 @@ import {
   Outlet,
   createRootRouteWithContext,
   useRouter,
-  HeadContent,
-  Scripts,
+  ScrollRestoration,
 } from "@tanstack/react-router";
-
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import appCss from "../styles.css?url";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { Toaster } from "@/components/ui/sonner";
 import { brand } from "@/lib/brand";
-import { GA_MEASUREMENT_ID, isGAEnabled, trackPageview } from "@/lib/analytics";
+
+const BASE_URL = "https://sreeannamtravels.com";
 
 function NotFoundComponent() {
   return (
@@ -56,92 +54,89 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: brand.name,
-  image: "https://placehold.co/512",
-  telephone: brand.phones,
-  email: brand.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "No 171/239 EH Road, Sharma Nagar, Vyasarpadi",
-    addressLocality: "Chennai",
-    addressRegion: "Tamil Nadu",
-    postalCode: "600039",
-    addressCountry: "IN",
-  },
-  geo: { "@type": "GeoCoordinates", latitude: brand.geo.lat, longitude: brand.geo.lng },
-  url: "/",
-  priceRange: "₹₹",
-};
-
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sree Annam Travels | Premium Tours & Travels in Tamil Nadu" },
-      { name: "description", content: "Premium tours & travels across Tamil Nadu — luxury tourist coaches, mini buses & tempo travellers for family, corporate, wedding, college and temple trips." },
-      { name: "author", content: brand.name },
-      { property: "og:title", content: "Sree Annam Travels | Premium Tamil Nadu Tours" },
-      { property: "og:description", content: "Comfortable, trusted travel across Tamil Nadu — book luxury coaches, mini buses and tempo travellers." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800&display=swap",
-      },
-    ],
-    scripts: [
-      { type: "application/ld+json", children: JSON.stringify(jsonLd) },
-      ...(isGAEnabled()
-        ? [
-            { src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`, async: true },
-            {
-              children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{send_page_view:false});`,
-            },
-          ]
-        : []),
-    ],
-  }),
-  shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
 
-function RootShell({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
-
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   const pathname = router.state.location.pathname;
-  const href = router.state.location.href;
 
+  // Structured data — LocalBusiness schema
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${BASE_URL}/#business`,
+    name: brand.name,
+    image: `${BASE_URL}/og-image.jpg`,
+    logo: `${BASE_URL}/logo.png`,
+    description: "Premium tours & travels across Tamil Nadu — luxury tourist coaches, mini buses & tempo travellers for family, corporate, wedding, college and temple trips.",
+    telephone: brand.phones,
+    email: brand.email,
+    url: BASE_URL,
+    priceRange: "₹₹",
+    currenciesAccepted: "INR",
+    paymentAccepted: "Cash, Bank Transfer, UPI",
+    openingHours: "Mo-Su 06:00-22:00",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "No 171/239 EH Road, Sharma Nagar, Vyasarpadi",
+      addressLocality: "Chennai",
+      addressRegion: "Tamil Nadu",
+      postalCode: "600039",
+      addressCountry: "IN",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: brand.geo.lat,
+      longitude: brand.geo.lng,
+    },
+    areaServed: [
+      { "@type": "State", name: "Tamil Nadu" },
+      { "@type": "City", name: "Chennai" },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Travel Services",
+      itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Corporate Tours" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Wedding Transport" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Temple Tours" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "College IV Trips" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Family Tours" } },
+      ],
+    },
+    sameAs: [brand.reviewsUrl],
+  };
+
+  // Inject SEO meta tags into <head> dynamically
   useEffect(() => {
-    trackPageview(href);
-  }, [href]);
+    // Canonical
+    let canonical = document.querySelector<HTMLLinkElement>("link[rel='canonical']");
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = `${BASE_URL}${pathname === "/" ? "" : pathname}`;
+
+    // JSON-LD
+    let ld = document.querySelector<HTMLScriptElement>("script[data-ld='business']");
+    if (!ld) {
+      ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.setAttribute("data-ld", "business");
+      document.head.appendChild(ld);
+    }
+    ld.textContent = JSON.stringify(jsonLd);
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
+      <ScrollRestoration />
       <Navbar />
       <main className="min-h-screen">
         <AnimatePresence mode="wait" initial={false}>
