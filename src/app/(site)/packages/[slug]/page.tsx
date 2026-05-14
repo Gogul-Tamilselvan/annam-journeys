@@ -14,6 +14,12 @@ import {
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 
+export async function generateStaticParams() {
+  return DUMMY_PACKAGES.map((pkg) => ({
+    slug: pkg.slug,
+  }));
+}
+
 export default async function PackageDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const pkg = DUMMY_PACKAGES.find(p => p.slug === slug);

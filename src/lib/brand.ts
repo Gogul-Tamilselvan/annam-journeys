@@ -12,6 +12,11 @@ export const brand = {
     "https://www.google.com/maps?q=13.12144947052002,80.2531509399414&z=17&output=embed",
   reviewsUrl:
     "https://www.google.com/search?q=Sree+Annam+Travels+Vyasarpadi+Chennai+reviews",
+  socials: {
+    facebook: "https://facebook.com",
+    instagram: "https://instagram.com",
+    youtube: "https://youtube.com",
+  },
   geo: { lat: 13.12144947, lng: 80.25315094 },
 };
 

@@ -41,9 +41,8 @@ export default function TariffDashboardPage() {
               <thead className="bg-secondary/50 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                 <tr>
                   <th className="px-6 py-4">Vehicle</th>
-                  <th className="px-6 py-4">Type</th>
-                  <th className="px-6 py-4">Local</th>
-                  <th className="px-6 py-4">Outstation</th>
+                  <th className="px-6 py-4">AC Rate</th>
+                  <th className="px-6 py-4">Non-AC Rate</th>
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
@@ -51,13 +50,8 @@ export default function TariffDashboardPage() {
                 {TARIFF_DATA.map((t) => (
                   <tr key={t.id} className="group transition hover:bg-secondary/20">
                     <td className="px-6 py-4 font-bold text-navy">{t.vehicle}</td>
-                    <td className="px-6 py-4">
-                      <span className="rounded-full bg-ocean/8 px-2.5 py-1 text-[10px] font-bold text-ocean uppercase">
-                        {t.ac}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 font-medium text-charcoal">{t.local}</td>
-                    <td className="px-6 py-4 font-medium text-charcoal">{t.outstation}</td>
+                    <td className="px-6 py-4 font-medium text-charcoal">{t.ac}</td>
+                    <td className="px-6 py-4 font-medium text-charcoal">{t.nonAc}</td>
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-end gap-2">
                         <Link 

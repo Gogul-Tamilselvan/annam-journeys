@@ -14,6 +14,12 @@ import {
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 
+export async function generateStaticParams() {
+  return FLEET_DATA.map((bus) => ({
+    slug: bus.slug,
+  }));
+}
+
 export default async function VehicleDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const bus = FLEET_DATA.find(b => b.slug === slug);

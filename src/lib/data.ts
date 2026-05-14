@@ -13,84 +13,94 @@ import family from "@/assets/pkg-family.jpg";
 export const FLEET_DATA = [
   {
     id: 1,
-    slug: "tempo-traveller",
-    img: busTempo,
-    name: "Tempo Traveller",
+    slug: "30-seater-bus",
+    img: busMini,
+    name: "30 Seater Bus",
     plate: "TN-01-AB-1234",
-    capacity: 17,
+    capacity: 30,
     status: "Available",
     lastService: "12 Oct 2024",
-    type: "AC",
+    type: "AC / Non-AC",
     color: "from-blue-600 to-cyan-500",
     features: ["Push-back seats", "LED lighting", "Music system", "Ample luggage space", "First aid kit"],
-    description: "Our premium Tempo Traveller is perfect for family trips, small groups, and corporate outings. Experience the comfort of reclining seats and a powerful air conditioning system designed for long journeys across Tamil Nadu.",
-    specs: {
-      engine: "2.6L Turbo Diesel",
-      entertainment: "LCD TV + Music System",
-      safety: "GPS Tracking + First Aid",
-      comfort: "Luxury Pushback Seats"
-    }
+    description: "Our 30 Seater Bus is perfect for medium groups, family trips, and outings. Experience the comfort of reclining seats designed for long journeys.",
+    specs: { engine: "Heavy Duty Diesel", entertainment: "Music System", safety: "GPS Tracking + First Aid", comfort: "Pushback Seats" }
   },
   {
     id: 2,
-    slug: "mini-coach",
-    img: busMini,
-    name: "Mini Coach",
+    slug: "35-seater-bus",
+    img: busTourist,
+    name: "35 Seater Bus",
     plate: "TN-05-CD-5678",
-    capacity: 25,
-    status: "On Trip",
+    capacity: 35,
+    status: "Available",
     lastService: "05 Nov 2024",
     type: "AC / Non-AC",
     color: "from-indigo-600 to-blue-500",
-    features: ["Spacious cabin", "Luggage rack", "First aid", "Reading lights", "Pillow headrests"],
-    description: "The Mini Coach offers a balanced mix of agility and capacity. Ideal for wedding guests, school excursions, and medium-sized pilgrimage groups looking for a comfortable yet economical travel option.",
-    specs: {
-      engine: "3.8L Diesel",
-      entertainment: "Premium Audio System",
-      safety: "ABS + Fire Extinguisher",
-      comfort: "Individual Reading Lights"
-    }
+    features: ["Spacious cabin", "Luggage rack", "First aid", "Reading lights", "Comfortable seating"],
+    description: "The 35 Seater Bus offers a balanced mix of agility and capacity. Ideal for wedding guests, school excursions, and pilgrimages.",
+    specs: { engine: "Heavy Duty Diesel", entertainment: "Audio System", safety: "First Aid Kit", comfort: "Spacious Cabin" }
   },
   {
     id: 3,
-    slug: "ac-luxury-bus",
+    slug: "40-seater-bus",
     img: busAc,
-    name: "AC Luxury Bus",
+    name: "40 Seater Bus",
     plate: "TN-09-EF-9012",
     capacity: 40,
-    status: "Maintenance",
+    status: "Available",
     lastService: "20 Nov 2024",
-    type: "AC",
+    type: "AC / Non-AC",
     color: "from-ocean to-sky",
     features: ["Reclining seats", "Charging ports", "Premium interiors", "Air suspension", "Ambient lighting"],
-    description: "Travel in true luxury with our 40-seater AC bus. Featuring state-of-the-art air suspension and ergonomic reclining seats, this vehicle ensures a fatigue-free journey even on the longest routes.",
-    specs: {
-      engine: "6-Cylinder Turbo",
-      entertainment: "Dual 24' Screens",
-      safety: "CCTV + GPS + Fire Alarm",
-      comfort: "Full Air Suspension"
-    }
+    description: "Travel in comfort with our 40-seater bus. Ensuring a fatigue-free journey even on the longest routes.",
+    specs: { engine: "Heavy Duty Diesel", entertainment: "Audio/Video", safety: "GPS + Fire Extinguisher", comfort: "Air Suspension" }
   },
   {
     id: 4,
-    slug: "tourist-coach",
+    slug: "44-seater-bus",
     img: busTourist,
-    name: "Tourist Coach",
+    name: "44 Seater Bus",
     plate: "TN-02-GH-3456",
-    capacity: 49,
+    capacity: 44,
     status: "Available",
     lastService: "15 Oct 2024",
     type: "AC / Non-AC",
     color: "from-navy to-ocean",
     features: ["Large windows", "Onboard mic", "GPS tracked", "Spacious boot", "Overhead racks"],
-    description: "Our flagship Tourist Coach is designed for large groups. With massive panoramic windows and a professional PA system, it's the preferred choice for organized tours, college industrial visits, and large-scale events.",
-    specs: {
-      engine: "Heavy Duty Diesel",
-      entertainment: "PA System + Video",
-      safety: "Speed Governor + GPS",
-      comfort: "Panoramic Windows"
-    }
+    description: "Designed for large groups, our 44 Seater Bus features panoramic windows and is the preferred choice for organized tours.",
+    specs: { engine: "Heavy Duty Diesel", entertainment: "PA System", safety: "Speed Governor + GPS", comfort: "Panoramic Windows" }
   },
+  {
+    id: 5,
+    slug: "50-seater-bus",
+    img: busAc,
+    name: "50 Seater Bus",
+    plate: "TN-03-IJ-7890",
+    capacity: 50,
+    status: "Available",
+    lastService: "01 Nov 2024",
+    type: "AC / Non-AC",
+    color: "from-blue-600 to-indigo-600",
+    features: ["Max capacity", "Push-back seats", "Premium audio", "Air suspension", "Wide gangway"],
+    description: "The 50 Seater Bus is perfect for large events, college tours, and massive family gatherings, offering excellent comfort.",
+    specs: { engine: "Heavy Duty Diesel", entertainment: "Premium Audio", safety: "GPS Tracking", comfort: "Push-back Seats" }
+  },
+  {
+    id: 6,
+    slug: "55-seater-bus",
+    img: busTourist,
+    name: "55 Seater Bus",
+    plate: "TN-04-KL-1234",
+    capacity: 55,
+    status: "Available",
+    lastService: "10 Nov 2024",
+    type: "AC / Non-AC",
+    color: "from-cyan-600 to-blue-500",
+    features: ["Extra large capacity", "Overhead racks", "Ample luggage", "GPS tracking", "PA system"],
+    description: "Our largest vehicle, the 55 Seater Bus, accommodates huge groups comfortably for long-distance and outstation trips.",
+    specs: { engine: "Heavy Duty Diesel", entertainment: "PA System", safety: "Speed Governor", comfort: "Wide Seating" }
+  }
 ];
 
 export const DUMMY_SERVICES = [
@@ -180,17 +190,22 @@ export const DUMMY_PACKAGES = [
 export const DUMMY_VEHICLES = FLEET_DATA;
 
 export const TARIFF_DATA = [
-  { id: 1, vehicle: "Tempo Traveller (12+1)", ac: "AC", local: "₹22 / km", outstation: "₹24 / km", driver: "₹500 / day" },
-  { id: 2, vehicle: "Tempo Traveller (17+1)", ac: "AC", local: "₹26 / km", outstation: "₹28 / km", driver: "₹500 / day" },
-  { id: 3, vehicle: "Mini Coach (20–25)", ac: "Non-AC", local: "₹32 / km", outstation: "₹34 / km", driver: "₹600 / day" },
-  { id: 4, vehicle: "Mini Coach (20–25)", ac: "AC", local: "₹38 / km", outstation: "₹40 / km", driver: "₹700 / day" },
-  { id: 5, vehicle: "Tourist Bus (35–40)", ac: "AC Luxury", local: "₹50 / km", outstation: "₹54 / km", driver: "₹800 / day" },
-  { id: 6, vehicle: "Tourist Bus (45–49)", ac: "AC Luxury", local: "₹58 / km", outstation: "₹62 / km", driver: "₹900 / day" },
+  { id: 1, vehicle: "30 Seater Bus", ac: "₹75 / km", nonAc: "₹65 / km" },
+  { id: 2, vehicle: "35 Seater Bus", ac: "₹75 / km", nonAc: "₹65 / km" },
+  { id: 3, vehicle: "40 Seater Bus", ac: "₹75 / km", nonAc: "₹65 / km" },
+  { id: 4, vehicle: "44 Seater Bus", ac: "₹75 / km", nonAc: "₹65 / km" },
+  { id: 5, vehicle: "50 Seater Bus", ac: "₹75 / km", nonAc: "₹65 / km" },
+  { id: 6, vehicle: "55 Seater Bus", ac: "₹75 / km", nonAc: "₹65 / km" },
 ];
 
 export const TARIFF_INCLUSIONS = [
-  "Driver bata as listed",
   "Vehicle insurance & permits",
   "Fuel as per actual run",
-  "Toll / parking on actuals",
+];
+
+export const TARIFF_EXCLUSIONS = [
+  "Toll gate & Parking (Separate charges on actuals)",
+  "Driver Bata: ₹1500 / day",
+  "Hill Charge: ₹3000",
+  "Permit: ₹3000 (if applicable)",
 ];

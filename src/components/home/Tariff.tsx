@@ -1,6 +1,6 @@
 import { Check, Info } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TARIFF_DATA, TARIFF_INCLUSIONS } from "@/lib/data";
+import { TARIFF_DATA, TARIFF_INCLUSIONS, TARIFF_EXCLUSIONS } from "@/lib/data";
 
 export function Tariff() {
   return (
@@ -18,24 +18,16 @@ export function Tariff() {
               <thead>
                 <tr className="border-b border-border bg-secondary">
                   <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-navy">Vehicle</th>
-                  <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-navy">Type</th>
-                  <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-navy">Local (Chennai)</th>
-                  <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-navy">Outstation</th>
-                  <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-navy">Driver Bata</th>
+                  <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-navy">AC Rate</th>
+                  <th className="px-5 py-4 text-[11px] font-bold uppercase tracking-wider text-navy">Non-AC Rate</th>
                 </tr>
               </thead>
               <tbody>
                 {TARIFF_DATA.map((r) => (
                   <tr key={r.id} className="border-t border-border transition hover:bg-secondary/50">
                     <td className="px-5 py-4 font-semibold text-navy">{r.vehicle}</td>
-                    <td className="px-5 py-4">
-                      <span className="rounded-full bg-ocean/8 px-2.5 py-1 text-[11px] font-semibold text-ocean">
-                        {r.ac}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4 font-medium text-charcoal">{r.local}</td>
-                    <td className="px-5 py-4 font-medium text-charcoal">{r.outstation}</td>
-                    <td className="px-5 py-4 text-muted-foreground">{r.driver}</td>
+                    <td className="px-5 py-4 font-medium text-charcoal">{r.ac}</td>
+                    <td className="px-5 py-4 font-medium text-charcoal">{r.nonAc}</td>
                   </tr>
                 ))}
               </tbody>
@@ -44,7 +36,7 @@ export function Tariff() {
         </div>
 
         {/* Inclusions + note */}
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
           <div className="rounded-2xl border border-border bg-white p-5 shadow-card">
             <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-ocean">What's included</p>
             <ul className="space-y-2">
@@ -55,12 +47,26 @@ export function Tariff() {
               ))}
             </ul>
           </div>
-          <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-            <Info className="mt-0.5 size-4 shrink-0 text-amber-600" />
-            <p className="text-sm leading-relaxed text-amber-800">
-              Rates are indicative and may vary based on route, season and vehicle availability.
-              Contact us for a precise quote tailored to your trip.
-            </p>
+          
+          <div className="rounded-2xl border border-border bg-white p-5 shadow-card">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-red-500">What's excluded</p>
+            <ul className="space-y-2">
+              {TARIFF_EXCLUSIONS.map((i) => (
+                <li key={i} className="flex items-center gap-2.5 text-sm text-charcoal">
+                  <div className="mt-0.5 size-1.5 shrink-0 rounded-full bg-red-400" /> {i}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex flex-col justify-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+            <div className="flex items-start gap-3">
+              <Info className="mt-0.5 size-4 shrink-0 text-amber-600" />
+              <p className="text-sm leading-relaxed text-amber-800">
+                Rates are indicative and may vary based on route, season and vehicle availability.
+                Contact us for a precise quote tailored to your trip.
+              </p>
+            </div>
           </div>
         </div>
       </div>

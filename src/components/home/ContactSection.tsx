@@ -41,7 +41,8 @@ export function ContactSection() {
               <Field label="Pickup location" name="pickup"      placeholder="e.g. Vyasarpadi, Chennai" />
               <Field label="Destination"     name="destination" placeholder="e.g. Madurai" />
               <Field label="Travel date"     name="date"        type="date" />
-              <Field label="Vehicle type"    name="vehicle"     placeholder="e.g. AC Tempo Traveller" />
+              <Field label="Duration"        name="days"        placeholder="How many days trip?" />
+              <Field label="Vehicle type"    name="vehicle"     placeholder="e.g. 40 Seater AC Bus" />
             </div>
 
             <div className="mt-4">

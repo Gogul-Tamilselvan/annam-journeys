@@ -1,5 +1,5 @@
 import Link from 'next/link';;
-import { Phone, MapPin, Mail, Star, ArrowUpRight } from "lucide-react";
+import { Phone, MapPin, Mail, Star, ArrowUpRight, Facebook, Instagram, Youtube } from "lucide-react";
 import { brand, navLinks } from "@/lib/brand";
 import logo from "@/assets/logo.png";
 
@@ -33,9 +33,9 @@ export function Footer() {
           </div>
           <p className="mt-5 text-sm leading-relaxed text-white/60">
             Premium tours & travels across Tamil Nadu — comfortable buses, trusted drivers,
-            unforgettable journeys since 2013.
+            unforgettable journeys since 2006.
           </p>
-          <div className="mt-5 flex gap-2">
+          <div className="mt-5 flex flex-wrap items-center gap-2">
             <a
               href={brand.reviewsUrl}
               target="_blank"
@@ -43,6 +43,15 @@ export function Footer() {
               className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3.5 py-2 text-xs font-medium transition hover:bg-white/15"
             >
               <Star className="size-3.5 fill-amber-300 text-amber-300" /> Google Reviews
+            </a>
+            <a href={brand.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/8 text-white/80 transition hover:bg-white/15 hover:text-white">
+              <Facebook className="size-3.5" />
+            </a>
+            <a href={brand.socials.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/8 text-white/80 transition hover:bg-white/15 hover:text-white">
+              <Instagram className="size-3.5" />
+            </a>
+            <a href={brand.socials.youtube} target="_blank" rel="noreferrer" aria-label="Youtube" className="flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/8 text-white/80 transition hover:bg-white/15 hover:text-white">
+              <Youtube className="size-3.5" />
             </a>
           </div>
         </div>

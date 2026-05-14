@@ -7,9 +7,7 @@ interface TariffFormProps {
   initialData?: {
     vehicle: string;
     ac: string;
-    local: string;
-    outstation: string;
-    driver: string;
+    nonAc: string;
   };
   type: "create" | "edit";
 }
@@ -41,7 +39,7 @@ export function TariffForm({ initialData, type }: TariffFormProps) {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid gap-6 sm:grid-cols-2">
-            <div className="space-y-2">
+            <div className="space-y-2 sm:col-span-2">
               <label className="text-sm font-bold text-navy">Vehicle Type</label>
               <input 
                 required
@@ -51,45 +49,23 @@ export function TariffForm({ initialData, type }: TariffFormProps) {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-bold text-navy">AC / Non-AC</label>
+              <label className="text-sm font-bold text-navy">AC Rate</label>
               <input 
                 required
                 defaultValue={initialData?.ac}
-                placeholder="e.g. AC Luxury"
-                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-ocean/10 transition-all"
-              />
-            </div>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-navy">Local Rate (Chennai)</label>
-              <input 
-                required
-                defaultValue={initialData?.local}
-                placeholder="e.g. ₹22 / km"
+                placeholder="e.g. ₹75 / km"
                 className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-ocean/10 transition-all"
               />
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-bold text-navy">Outstation Rate</label>
+              <label className="text-sm font-bold text-navy">Non-AC Rate</label>
               <input 
                 required
-                defaultValue={initialData?.outstation}
-                placeholder="e.g. ₹24 / km"
+                defaultValue={initialData?.nonAc}
+                placeholder="e.g. ₹65 / km"
                 className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-ocean/10 transition-all"
               />
             </div>
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-sm font-bold text-navy">Driver Bata</label>
-            <input 
-              required
-              defaultValue={initialData?.driver}
-              placeholder="e.g. ₹500 / day"
-              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:ring-4 focus:ring-ocean/10 transition-all"
-            />
           </div>
 
           <div className="flex items-center gap-4 pt-4">
