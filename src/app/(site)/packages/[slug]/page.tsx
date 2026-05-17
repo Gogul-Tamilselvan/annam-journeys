@@ -14,6 +14,11 @@ import { brand } from "@/lib/brand";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 export const dynamic = "force-dynamic";
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  return [];
+}
 
 export default async function PackageDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
