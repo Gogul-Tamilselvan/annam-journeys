@@ -4,24 +4,51 @@ import { toast } from "sonner";
 import { Phone, Mail, MapPin, Send, MessageCircle } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { brand } from "@/lib/brand";
+import { createClient } from "@/lib/supabase/client";
 
 export function ContactSection() {
   const [submitting, setSubmitting] = useState(false);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      (e.target as HTMLFormElement).reset();
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const leadData = {
+      name: formData.get("name") as string,
+      phone: formData.get("phone") as string,
+      pickup: formData.get("pickup") as string,
+      destination: formData.get("destination") as string,
+      travel_date: (formData.get("date") as string) || null,
+      duration: formData.get("days") as string,
+      vehicle_type: formData.get("vehicle") as string,
+      message: formData.get("message") as string,
+      status: "New",
+    };
+
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.from("leads").insert(leadData);
+
+      if (error) throw error;
+
+      form.reset();
       toast.success("Enquiry received!", {
         description: "Our team will reach out shortly. For urgent bookings, call us directly.",
       });
-    }, 700);
+    } catch {
+      toast.error("Failed to send enquiry", {
+        description: "Please try again or call us directly.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
-    <section className="relative py-24 md:py-32">
+    <section className="relative bg-gradient-light-warm py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           eyebrow="Get in Touch"
@@ -69,7 +96,6 @@ export function ContactSection() {
 
           {/* Contact info */}
           <div className="flex flex-col gap-4 lg:col-span-2">
-            {/* Info card */}
             <div className="rounded-2xl bg-gradient-hero p-7 text-white shadow-soft">
               <h3 className="font-display text-xl font-bold">Reach us directly</h3>
               <p className="mt-1 text-sm text-white/65">We respond fast — usually within the hour.</p>
@@ -107,7 +133,6 @@ export function ContactSection() {
               </a>
             </div>
 
-            {/* Map */}
             <div className="overflow-hidden rounded-2xl border border-border shadow-card">
               <iframe
                 title="Sree Annam Travels location"

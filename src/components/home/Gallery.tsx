@@ -4,6 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import Link from "next/link";
 import { ArrowRight, X, ZoomIn } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import g1 from "@/assets/gal-interior.jpg";
 import g2 from "@/assets/gal-college.jpg";
 import g3 from "@/assets/gal-wedding.jpg";
@@ -22,9 +23,10 @@ const items = [
 
 export function Gallery({ isFullPage = false }: { isFullPage?: boolean }) {
   const [selectedImage, setSelectedImage] = useState<typeof items[0] | null>(null);
+  const isMobile = useIsMobile();
 
   return (
-    <section className={`relative ${isFullPage ? 'py-12' : 'py-24 md:py-32'}`}>
+    <section className={`relative ${isFullPage ? 'py-12' : 'bg-gradient-light-cool py-24 md:py-32'}`}>
       <div className="mx-auto max-w-7xl px-6">
         {!isFullPage && (
           <SectionHeading
@@ -38,10 +40,10 @@ export function Gallery({ isFullPage = false }: { isFullPage?: boolean }) {
           {items.map((it, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: isMobile ? 0 : 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
+              transition={{ delay: isMobile ? i * 0.02 : i * 0.1 }}
               onClick={() => setSelectedImage(it)}
               className={`group relative cursor-pointer overflow-hidden rounded-2xl shadow-card ${it.span}`}
             >

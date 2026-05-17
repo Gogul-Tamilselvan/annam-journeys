@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Phone, Star, MapPin, Users, Shield } from "lucide-react";
 import heroBus from "@/assets/hero-bus.jpg";
 import { brand } from "@/lib/brand";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 const stats = [
   { icon: Shield, k: "12+",  v: "Years trusted" },
@@ -14,6 +15,11 @@ const stats = [
 const routes = ["Chennai → Thanjavur", "Chennai → Kumbakonam", "Chennai → Pondy", "Chennai → Sirkali", "Chennai → Mayiladuthurai"];
 
 export function Hero() {
+  const isMobile = useIsMobile();
+  // On mobile, use minimal delays so content appears quickly
+  const d = (desktop: number) => (isMobile ? desktop * 0.2 : desktop);
+  const dur = (desktop: number) => (isMobile ? Math.min(desktop, 0.3) : desktop);
+
   return (
     <section className="relative min-h-screen overflow-hidden">
 
@@ -54,15 +60,15 @@ export function Hero() {
 
             {/* Left — headline block */}
             <motion.div
-              initial={{ opacity: 0, x: -32 }}
+              initial={{ opacity: 0, x: isMobile ? 0 : -32 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: dur(0.8), ease: [0.22, 1, 0.36, 1] }}
             >
               {/* Eyebrow pill */}
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: isMobile ? 0 : 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1, duration: 0.6 }}
+                transition={{ delay: d(0.1), duration: dur(0.6) }}
                 className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-cyan backdrop-blur-sm"
               >
                 <span className="size-1.5 animate-pulse rounded-full bg-cyan" />
@@ -71,9 +77,9 @@ export function Hero() {
 
               {/* Headline */}
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: isMobile ? 0 : 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ delay: d(0.2), duration: dur(0.8), ease: [0.22, 1, 0.36, 1] }}
                 className="mt-6 font-display text-5xl font-extrabold leading-[1.06] tracking-tight text-white md:text-6xl lg:text-[4.25rem]"
               >
                 Your Journey,<br />
@@ -94,9 +100,9 @@ export function Hero() {
 
               {/* Sub-copy */}
               <motion.p
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: isMobile ? 0 : 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.35, duration: 0.7 }}
+                transition={{ delay: d(0.35), duration: dur(0.7) }}
                 className="mt-6 max-w-xl text-base leading-relaxed text-white/65 md:text-lg"
               >
                 Premium tourist coaches, experienced drivers and curated journeys —
@@ -106,9 +112,9 @@ export function Hero() {
 
               {/* CTA buttons */}
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: isMobile ? 0 : 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45, duration: 0.6 }}
+                transition={{ delay: d(0.45), duration: dur(0.6) }}
                 className="mt-9 flex flex-wrap items-center gap-3"
               >
                 <Link
@@ -131,7 +137,7 @@ export function Hero() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
+                transition={{ delay: d(0.6), duration: dur(0.6) }}
                 className="mt-10 flex flex-wrap items-center gap-2"
               >
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-white/40">Popular:</span>
@@ -208,9 +214,9 @@ export function Hero() {
 
         {/* ── Bottom stats bar (mobile + desktop) ── */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: isMobile ? 0 : 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.6 }}
+          transition={{ delay: d(0.7), duration: dur(0.6) }}
           className="relative border-t border-white/10 bg-black/30 backdrop-blur-md lg:hidden"
         >
           <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-white/10 px-6">

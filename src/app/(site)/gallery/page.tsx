@@ -17,7 +17,7 @@ export default function GalleryPage() {
       />
       
       {/* We can reuse the Gallery component or make it more extensive here */}
-      <div className="pb-20">
+      <div className="bg-gradient-light-cool pb-20">
         <Gallery isFullPage />
       </div>
 

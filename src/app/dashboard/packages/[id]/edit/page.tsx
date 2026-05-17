@@ -1,17 +1,11 @@
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { PackageForm } from "@/components/dashboard/PackageForm";
-import { DUMMY_PACKAGES } from "@/lib/data";
+import { getPackageById } from "@/lib/actions/packages";
 import { notFound } from "next/navigation";
-
-export async function generateStaticParams() {
-  return DUMMY_PACKAGES.map((pkg) => ({
-    id: pkg.id.toString(),
-  }));
-}
 
 export default async function EditPackagePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const pkg = DUMMY_PACKAGES.find(p => p.id === parseInt(id));
+  const pkg = await getPackageById(id);
 
   if (!pkg) {
     notFound();
@@ -20,7 +14,7 @@ export default async function EditPackagePage({ params }: { params: Promise<{ id
   return (
     <>
       <DashboardHeader title="Edit Package" />
-      <main className="p-8">
+      <main className="p-4 md:p-6 lg:p-8">
         <PackageForm type="edit" initialData={pkg} />
       </main>
     </>

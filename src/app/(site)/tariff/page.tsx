@@ -1,14 +1,14 @@
-
-
 import { Tariff } from "@/components/home/Tariff";
 import { ContactSection } from "@/components/home/ContactSection";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { createClient } from "@/lib/supabase/server";
 
-
-
-
-export default function TariffPage() {
-  
+export default async function TariffPage() {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("tariffs")
+    .select("*")
+    .order("created_at", { ascending: true });
 
   return (
     <>
@@ -17,7 +17,7 @@ export default function TariffPage() {
         title="Transparent travel tariff."
         subtitle="Indicative kilometre rates — share your trip details for a tailored quote."
       />
-      <Tariff />
+      <Tariff tariffs={data ?? []} />
       <ContactSection />
     </>
   );

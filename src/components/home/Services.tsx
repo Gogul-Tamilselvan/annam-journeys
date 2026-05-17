@@ -2,6 +2,7 @@
 import { Building2, Heart, GraduationCap, Mountain, Map, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 const services = [
   {
@@ -53,9 +54,20 @@ const itemVariants = {
 
 export function Services({ compact = false }: { compact?: boolean }) {
   const list = compact ? services.slice(0, 3) : services;
+  const isMobile = useIsMobile();
+
+  const mobileContainerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.03 } },
+  };
+
+  const mobileItemVariants = {
+    hidden: { opacity: 0, y: 8 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.2 } },
+  };
   
   return (
-    <section className="relative overflow-hidden py-24 md:py-32">
+    <section className="relative overflow-hidden bg-gradient-light-alt py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <SectionHeading
           eyebrow="Our Services"
@@ -64,16 +76,16 @@ export function Services({ compact = false }: { compact?: boolean }) {
         />
 
         <motion.div 
-          variants={containerVariants}
+          variants={isMobile ? mobileContainerVariants : containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, margin: isMobile ? "0px" : "-100px" }}
           className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {list.map((s) => (
             <motion.div
               key={s.title}
-              variants={itemVariants}
+              variants={isMobile ? mobileItemVariants : itemVariants}
               className="group relative overflow-hidden rounded-3xl border border-border bg-white p-8 transition-all hover:-translate-y-1 hover:shadow-glow hover:ring-1 hover:ring-ocean/20"
             >
               <div className="relative mb-6">
@@ -98,7 +110,7 @@ export function Services({ compact = false }: { compact?: boolean }) {
 
           {!compact && (
             <motion.div
-              variants={itemVariants}
+              variants={isMobile ? mobileItemVariants : itemVariants}
               className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-secondary/20 p-8 text-center transition-all hover:bg-secondary/40"
             >
               <div className="flex size-12 items-center justify-center rounded-full bg-white shadow-sm mb-4">

@@ -1,17 +1,11 @@
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { TariffForm } from "@/components/dashboard/TariffForm";
-import { TARIFF_DATA } from "@/lib/data";
+import { getTariffById } from "@/lib/actions/tariff";
 import { notFound } from "next/navigation";
-
-export async function generateStaticParams() {
-  return TARIFF_DATA.map((t) => ({
-    id: t.id.toString(),
-  }));
-}
 
 export default async function EditTariffPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const rate = TARIFF_DATA.find(t => t.id === parseInt(id));
+  const rate = await getTariffById(id);
 
   if (!rate) {
     notFound();
@@ -20,7 +14,7 @@ export default async function EditTariffPage({ params }: { params: Promise<{ id:
   return (
     <>
       <DashboardHeader title="Edit Tariff Rate" />
-      <main className="p-8">
+      <main className="p-4 md:p-6 lg:p-8">
         <TariffForm type="edit" initialData={rate} />
       </main>
     </>

@@ -1,11 +1,11 @@
 import Link from 'next/link';;
 import { Phone, MapPin, Mail, Star, ArrowUpRight, Facebook, Instagram, Youtube } from "lucide-react";
 import { brand, navLinks } from "@/lib/brand";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/LOGO.svg";
 
 export function Footer() {
   return (
-    <footer className="relative mt-20 overflow-hidden bg-gradient-hero text-white">
+    <footer className="relative overflow-hidden bg-gradient-hero text-white">
       {/* Background glow */}
       <div
         aria-hidden
@@ -25,7 +25,7 @@ export function Footer() {
         {/* Brand */}
         <div className="md:col-span-1">
           <div className="flex items-center gap-3">
-            <img src={logo.src} alt="Sree Annam Travels logo" className="size-12 rounded-full ring-2 ring-white/20" />
+            <img src={logo.src} alt="Sree Annam Travels logo" className="size-12 rounded-xl ring-2 ring-white/20 object-contain" />
             <div>
               <div className="font-display text-lg font-bold leading-tight">Sree Annam</div>
               <div className="text-[9px] font-semibold uppercase tracking-[0.22em] text-white/60">Travels</div>

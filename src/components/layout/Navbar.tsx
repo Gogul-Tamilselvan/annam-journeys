@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { brand, navLinks } from "@/lib/brand";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/LOGO.svg";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -34,10 +34,10 @@ export function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 group">
           <div className={cn(
-            "relative size-11 overflow-hidden rounded-full ring-2 transition",
+            "relative size-11 overflow-hidden rounded-xl ring-2 transition",
             scrolled ? "ring-ocean/20" : "ring-white/30",
           )}>
-            <img src={logo.src} alt="Sree Annam Travels" className="size-full object-cover" />
+            <img src={logo.src} alt="Sree Annam Travels" className="size-full object-contain" />
           </div>
           <div className="leading-tight">
             <div className={cn(

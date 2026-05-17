@@ -3,6 +3,7 @@ import { CheckCircle2, Shield, Calendar, Users, ArrowRight } from "lucide-react"
 import { motion } from "framer-motion";
 import aboutImg from "@/assets/about-team.jpg";
 import Link from "next/link";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 const stats = [
   { icon: Shield,   label: "Safe Travel", desc: "Certified drivers" },
@@ -11,17 +12,19 @@ const stats = [
 ];
 
 export function About({ withCta = false }: { withCta?: boolean }) {
+  const isMobile = useIsMobile();
+
   return (
-    <section className="relative overflow-hidden py-24 md:py-32">
+    <section className="relative overflow-hidden bg-gradient-light-warm py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
           
           {/* Left — content block */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: isMobile ? 0 : -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: isMobile ? 0.3 : 0.8 }}
           >
             <div className="inline-flex rounded-full bg-ocean/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-ocean">
               Our Legacy
@@ -45,10 +48,10 @@ export function About({ withCta = false }: { withCta?: boolean }) {
               ].map((item, idx) => (
                 <motion.div 
                   key={item}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: isMobile ? 0 : 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.2 + idx * 0.1 }}
+                  transition={{ delay: isMobile ? idx * 0.02 : 0.2 + idx * 0.1 }}
                   className="flex items-center gap-3"
                 >
                   <CheckCircle2 className="size-5 shrink-0 text-ocean" />
@@ -61,10 +64,10 @@ export function About({ withCta = false }: { withCta?: boolean }) {
               {stats.map((s, idx) => (
                 <motion.div 
                   key={s.label}
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: isMobile ? 1 : 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.4 + idx * 0.1 }}
+                  transition={{ delay: isMobile ? idx * 0.02 : 0.4 + idx * 0.1 }}
                   className="flex items-center gap-4"
                 >
                   <div className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-ocean shadow-sm ring-1 ring-border">
@@ -80,10 +83,10 @@ export function About({ withCta = false }: { withCta?: boolean }) {
 
             {withCta && (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: isMobile ? 0 : 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.6 }}
+                transition={{ delay: isMobile ? 0 : 0.6 }}
                 className="mt-12 pt-8 border-t border-border"
               >
                 <Link 
@@ -98,10 +101,10 @@ export function About({ withCta = false }: { withCta?: boolean }) {
 
           {/* Right — image block */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: isMobile ? 1 : 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: isMobile ? 0.3 : 0.8 }}
             className="relative"
           >
             <div className="relative z-10 overflow-hidden rounded-[2.5rem] border border-border bg-white p-2 shadow-2xl">
@@ -116,10 +119,10 @@ export function About({ withCta = false }: { withCta?: boolean }) {
             <div className="absolute -top-10 -left-10 size-48 rounded-full bg-cyan/10 blur-3xl" />
             
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: isMobile ? 0 : 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.6, duration: 0.6 }}
+              transition={{ delay: isMobile ? 0 : 0.6, duration: isMobile ? 0.2 : 0.6 }}
               className="absolute -bottom-6 -left-6 z-20 rounded-2xl bg-navy p-6 text-white shadow-2xl md:p-8"
             >
               <div className="font-display text-4xl font-extrabold text-cyan">10+</div>
