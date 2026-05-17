@@ -12,6 +12,8 @@ import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
+export const dynamic = "force-dynamic";
+
 export default async function VehicleDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const supabase = await createClient();
